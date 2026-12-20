@@ -1,0 +1,13 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
+header { background: #14532d; color: white; text-align: center; padding: 28px 15px; }
+nav { background: white; display: flex; justify-content: center; gap: 25px; padding: 14px; }
+nav a { color: #14532d; text-decoration: none; font-weight: bold; }
+main { max-width: 900px; margin: auto; padding: 25px 15px; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.carte { background: white; color: #222; text-decoration: none; padding: 22px; border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+th { background: #14532d; color: white; }
+.disponible { color: green; font-weight: bold; }
+.occupee { color: red; font-weight: bold; }
+footer { text-align: center; color: #666; padding: 20px; }
