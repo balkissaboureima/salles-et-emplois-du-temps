@@ -22,7 +22,12 @@
     <h2>Liste des salles</h2>
     <p>Voici les salles du campus, leur capacité et leur disponibilité actuelle.</p>
 
-    <table>
+
+    <p>
+      <label for="recherche">Rechercher une salle :</label>
+      <input type="text" id="recherche" placeholder="Ex : A101, TP, Bloc B...">
+    </p>
+    <table id="tableauSalles">
       <tr>
         <th>Salle</th>
         <th>Bâtiment</th>
@@ -80,5 +85,18 @@
   <footer>
     <p>Projet réalisé en groupe - Salles et Emplois du Temps</p>
   </footer>
+
+  <script>
+    const champ = document.getElementById("recherche");
+    champ.addEventListener("input", function () {
+      const texte = champ.value.toLowerCase();
+      const lignes = document.querySelectorAll("#tableauSalles tr");
+      lignes.forEach(function (ligne, index) {
+        if (index === 0) return;
+        const contenu = ligne.textContent.toLowerCase();
+        ligne.style.display = contenu.includes(texte) ? "" : "none";
+      });
+    });
+  </script>
 </body>
 </html>
