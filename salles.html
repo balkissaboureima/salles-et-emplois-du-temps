@@ -27,7 +27,12 @@
       <label for="recherche">Rechercher une salle :</label>
       <input type="text" id="recherche" placeholder="Ex : A101, TP, Bloc B...">
     </p>
-    <table id="tableauSalles">
+    <p>
+  <button type="button" onclick="filtrer('toutes')">Toutes</button>
+  <button type="button" onclick="filtrer('disponible')">Disponibles</button>
+  <button type="button" onclick="filtrer('occupee')">Occupées</button>
+  </p>
+      <table id="tableauSalles">
       <tr>
         <th>Salle</th>
         <th>Bâtiment</th>
@@ -98,5 +103,18 @@
       });
     });
   </script>
+  <script>
+function filtrer(statut) {
+  var lignes = document.querySelectorAll("#tableauSalles tr");
+  for (var i = 1; i < lignes.length; i++) {
+    var cellules = lignes[i].getElementsByTagName("td");
+    var classe = cellules[cellules.length - 1].className;
+    if (statut === "toutes" || classe === statut) {
+      lignes[i].style.display = "";
+    } else {
+      lignes[i].style.display = "none";
+    }
+  }
+}</script></lignes.length>
 </body>
 </html>
