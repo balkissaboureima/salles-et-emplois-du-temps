@@ -135,4 +135,4 @@ header p { color: #d9efe2; }
 header h1::before {
   background: rgba(255, 255, 255, 0.18);
   color: white;
-}
+}footer { background: #14532d; color: white; text-align: center; padding: 18px; margin-top: 30px; }
