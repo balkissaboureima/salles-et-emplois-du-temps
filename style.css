@@ -139,3 +139,4 @@ header h1::before {
 .carte { box-shadow: 0 4px 14px rgba(0,0,0,0.12); transition: transform 0.2s ease; }
 .carte:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(0,0,0,0.18); }
 nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,83,45,0.35); }
+.carte { background: #eaf5ee; border-top: 4px solid #14532d; transition: transform 0.25s ease, box-shadow 0.25s ease; }
