@@ -28,9 +28,9 @@
       <input type="text" id="recherche" placeholder="Ex : A101, TP, Bloc B...">
     </p>
     <p>
-  <button type="button" onclick="filtrer('toutes')">Toutes</button>
-  <button type="button" onclick="filtrer('disponible')">Disponibles</button>
-  <button type="button" onclick="filtrer('occupee')">Occupées</button>
+  <button type="button" class="actif" onclick="filtrer('toutes', this)">Toutes</button>
+  <button type="button" onclick="filtrer('disponible', this)">Disponibles</button>
+  <button type="button" onclick="filtrer('occupee',this)">Occupées</button>
   </p>
   <p id="compteur"></p>
       <table id="tableauSalles">
@@ -105,9 +105,12 @@
     });
   </script>
   <script>
-function filtrer(statut) {
+function filtrer(statut,bouton) {
   var lignes = document.querySelectorAll("#tableauSalles tr");
   var affichees = 0;
+  var boutons = document.querySelectorAll("button");
+for (var j = 0; j < boutons.length; j++) { boutons[j].classList.remove("actif"); }
+if (bouton) { bouton.classList.add("actif"); }
   for (var i = 1; i < lignes.length; i++) {
     var cellules = lignes[i].getElementsByTagName("td");
     var classe = cellules[cellules.length - 1].className;
