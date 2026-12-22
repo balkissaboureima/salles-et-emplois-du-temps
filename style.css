@@ -136,3 +136,5 @@ header h1::before {
   background: rgba(255, 255, 255, 0.18);
   color: white;
 }footer { background: #14532d; color: white; text-align: center; padding: 18px; margin-top: 30px; }
+.carte { box-shadow: 0 4px 14px rgba(0,0,0,0.12); transition: transform 0.2s ease; }
+.carte:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(0,0,0,0.18); }
