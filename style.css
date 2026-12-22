@@ -85,3 +85,54 @@ nav a.actif {
   color: white;
   box-shadow: 0 4px 10px rgba(29, 122, 79, 0.35);
 }
+/* Modele 2 : titre moderne a gauche */
+header {
+  background: transparent;
+  color: #14532d;
+  text-align: left;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 28px 8px;
+}
+header h1 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin: 14px 0 10px;
+}
+header h1::before {
+  content: "CAMPUS UNIVERSITAIRE";
+  display: inline-block;
+  background: #dcf2e5;
+  color: #1d7a4f;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+header p {
+  color: #5b7267;
+  font-size: 17px;
+  margin: 0;
+}
+/* Badge au-dessus du titre */
+header h1::before {
+  display: block;
+  width: fit-content;
+  margin-bottom: 16px;
+}/* Photo de campus en haut */
+header {
+  background:
+    linear-gradient(rgba(10, 45, 28, 0.72), rgba(10, 45, 28, 0.72)),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?w=1600") center / cover;
+  color: white;
+  border-radius: 20px;
+  margin: 24px auto 0;
+  padding: 56px 40px 44px;
+}
+header h1 { color: white; }
+header p { color: #d9efe2; }
+header h1::before {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
