@@ -35,56 +35,42 @@
   <p id="compteur"></p>
   <p id="aucun" style="display: none;">Aucune salle ne correspond à votre recherche.</p>
       <table id="tableauSalles">
-      <tr>
-        <th>Salle</th>
-        <th>Bâtiment</th>
-        <th>Capacité</th>
-        <th>Type</th>
-        <th>Disponibilité</th>
-      </tr>
-      <tr>
-        <td>Amphi A</td>
-        <td>Bloc A</td>
-        <td>200 places</td>
-        <td>Amphithéâtre</td>
-        <td class="occupee">Occupée</td>
-      </tr>
-      <tr>
-        <td>A101</td>
-        <td>Bloc A</td>
-        <td>60 places</td>
-        <td>Salle de TD</td>
-        <td class="disponible">Disponible</td>
-      </tr>
-      <tr>
-        <td>A102</td>
-        <td>Bloc A</td>
-        <td>45 places</td>
-        <td>Salle de TD</td>
-        <td class="disponible">Disponible</td>
-      </tr>
-      <tr>
-        <td>B203</td>
-        <td>Bloc B</td>
-        <td>30 places</td>
-        <td>Salle TP Informatique</td>
-        <td class="occupee">Occupée</td>
-      </tr>
-      <tr>
-        <td>B204</td>
-        <td>Bloc B</td>
-        <td>30 places</td>
-        <td>Salle TP Informatique</td>
-        <td class="disponible">Disponible</td>
-      </tr>
-      <tr>
-        <td>C105</td>
-        <td>Bloc C</td>
-        <td>40 places</td>
-        <td>Salle de cours</td>
-        <td class="disponible">Disponible</td>
-      </tr>
-    </table>
+  <tr>
+    <th>Salle</th>
+    <th>Faculté</th>
+    <th>Bâtiment</th>
+    <th>Capacité</th>
+    <th>Type</th>
+    <th>Disponibilité</th>
+  </tr>
+  <!-- FAST : 4 salles -->
+  <tr><td>A101</td><td>FAST</td><td>Bloc A</td><td>60 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <tr><td>A102</td><td>FAST</td><td>Bloc A</td><td>55 places</td><td>TD</td><td class="occupee">Occupée</td></tr>
+  <tr><td>Labo Info 1</td><td>FAST</td><td>Bloc A</td><td>40 places</td><td>TP info</td><td class="disponible">Disponible</td></tr>
+  <tr><td>Labo Chimie</td><td>FAST</td><td>Bloc A</td><td>35 places</td><td>TP</td><td class="occupee">Occupée</td></tr>
+  <!-- FST : 4 salles -->
+  <tr><td>B201</td><td>FST</td><td>Bloc B</td><td>65 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <tr><td>B202</td><td>FST</td><td>Bloc B</td><td>50 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <tr><td>Labo Info 2</td><td>FST</td><td>Bloc B</td><td>40 places</td><td>TP info</td><td class="occupee">Occupée</td></tr>
+  <tr><td>Labo Physique</td><td>FST</td><td>Bloc B</td><td>30 places</td><td>TP</td><td class="disponible">Disponible</td></tr>
+  <!-- FSEG : 3 salles -->
+  <tr><td>Amphi 1</td><td>FSEG</td><td>Bloc C</td><td>300 places</td><td>Amphithéâtre</td><td class="occupee">Occupée</td></tr>
+  <tr><td>C110</td><td>FSEG</td><td>Bloc C</td><td>80 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <tr><td>C111</td><td>FSEG</td><td>Bloc C</td><td>75 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <!-- FLSH : 3 salles -->
+  <tr><td>Amphi 3</td><td>FLSH</td><td>Bloc B</td><td>200 places</td><td>Amphithéâtre</td><td class="disponible">Disponible</td></tr>
+  <tr><td>B204</td><td>FLSH</td><td>Bloc B</td><td>45 places</td><td>TD</td><td class="disponible">Disponible</td></tr>
+  <tr><td>B205</td><td>FLSH</td><td>Bloc B</td><td>45 places</td><td>TD</td><td class="occupee">Occupée</td></tr>
+  <!-- FSJP : 2 salles -->
+  <tr><td>Amphi 2</td><td>FSJP</td><td>Bloc D</td><td>250 places</td><td>Amphithéâtre</td><td class="disponible">Disponible</td></tr>
+  <tr><td>D101</td><td>FSJP</td><td>Bloc D</td><td>70 places</td><td>TD</td><td class="occupee">Occupée</td></tr>
+  <!-- FSS : 2 salles -->
+  <tr><td>D305</td><td>FSS</td><td>Bloc D</td><td>70 places</td><td>TD</td><td class="occupee">Occupée</td></tr>
+  <tr><td>Salle TP Santé</td><td>FSS</td><td>Bloc D</td><td>30 places</td><td>TP</td><td class="disponible">Disponible</td></tr>
+  <!-- FESA : 2 salles -->
+  <tr><td>E110</td><td>FESA</td><td>Bloc E</td><td>50 places</td><td>TD</td><td class="occupee">Occupée</td></tr>
+  <tr><td>Salle Agro 1</td><td>FESA</td><td>Bloc E</td><td>40 places</td><td>TP</td><td class="disponible">Disponible</td></tr>
+</table>
 
     <p>Pour réserver une salle disponible, consultez l'emploi du temps afin de vérifier les horaires libres.</p>
   </main>
