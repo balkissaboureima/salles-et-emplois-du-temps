@@ -33,6 +33,7 @@
   <button type="button" onclick="filtrer('occupee',this)">Occupées</button>
   </p>
   <p id="compteur"></p>
+  <p id="aucun" style="display: none;">Aucune salle ne correspond à votre recherche.</p>
       <table id="tableauSalles">
       <tr>
         <th>Salle</th>
@@ -122,7 +123,8 @@ if (bouton) { bouton.classList.add("actif"); }
     }
   }
   document.getElementById("compteur").textContent = affichees + " salles affichées sur " + (lignes.length - 1);
+  document.getElementById("aucun").style.display = affichees === 0 ? "" : "none";
 }
-filtrer("toutes");</script>
+filtrer("toutes", document.querySelector("button"));
 </body>
 </html>
