@@ -32,6 +32,7 @@
   <button type="button" onclick="filtrer('disponible')">Disponibles</button>
   <button type="button" onclick="filtrer('occupee')">Occupées</button>
   </p>
+  <p id="compteur"></p>
       <table id="tableauSalles">
       <tr>
         <th>Salle</th>
@@ -106,15 +107,19 @@
   <script>
 function filtrer(statut) {
   var lignes = document.querySelectorAll("#tableauSalles tr");
+  var affichees = 0;
   for (var i = 1; i < lignes.length; i++) {
     var cellules = lignes[i].getElementsByTagName("td");
     var classe = cellules[cellules.length - 1].className;
     if (statut === "toutes" || classe === statut) {
       lignes[i].style.display = "";
+      affichees++;
     } else {
       lignes[i].style.display = "none";
     }
   }
-}</script>
+  document.getElementById("compteur").textContent = affichees + " salles affichées sur " + (lignes.length - 1);
+}
+filtrer("toutes");</script>
 </body>
 </html>
