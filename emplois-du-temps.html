@@ -1,122 +1,158 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Emplois du temps</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Emploi du temps - Université</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
+  h1 { text-align: center; color: #1a5276; }
+  .choix { text-align: center; margin-bottom: 20px; }
+  select { padding: 8px; font-size: 16px; margin: 0 5px; }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { border: 1px solid #bbb; padding: 10px; text-align: center; }
+  th { background: #1a5276; color: white; }
+  td.horaire { font-weight: bold; background: #d6eaf8; }
+  .salle { color: #555; font-size: 13px; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>Emplois du temps</h1>
-    <p>Consultation des cours</p>
-  </header>
 
-  <nav>
-    <a href="index.html">Accueil</a>
-    <a href="salles.html">Salles</a>
-    <a href="emplois-du-temps.html">Emplois du temps</a>
-  </nav>
+<h1>Emploi du temps de l'Université</h1>
 
-  <main>
-    <h2>Tableau des cours</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Jour</th>
-          <th>Heure</th>
-          <th>Matière</th>
-          <th>Enseignant</th>
-          <th>Salle</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Lundi</td>
-          <td>08h00 - 10h00</td>
-          <td>programmation web</td>
-          <td>M. Diallo</td>
-          <td>A101</td>
-        </tr>
-     <tr>
-<td>lundi</td>
-<td>10h00 - 12H00</td>
-<td>Mathematique</td>
-<td>M. Traore</td>
-<td>B202</td>
-</tr>
-<tr>
-<td>Lundi</td>
-<td>14h00 - 16h00</td>
-<td>Anglais</td>
-<td>M. Coulibaly</td>
-<td>A102</td>
-</tr>
-<tr>
-<td>Mardi</td>
-<td>08h00 - 10h00</td>
-<td>Base de donnees</td>
-<td>M. Diallo</td>
-<td>Labo Info 1</td>
-</tr>
-<tr>
-<td>Mardi</td>
-<td>10h00 - 12h00</td>
-<td>Reseaux</td>
-<td>Mme Keita</td>
-<td>B201</td>
-</tr>
-<tr>
-<td>Mardi</td>
-<td>14h00 - 16h00</td>
-<td>Programmation Web</td>
-<td>M. Diallo</td>
-<td>Labo Info 2</td>
-</tr>
-<tr>
-<td>Mercredi</td>
-<td>08h00 - 10h00</td>
-<td>Algorithmique</td>
-<td>M. Sani</td>
-<td>B202</td>
-</tr>
-<tr>
-<td>Mercredi</td>
-<td>10h00 - 12h00</td>
-<td>Anglais technique</td>
-<td>Mme Keita</td>
-<td>B201</td>
-</tr>
-<tr>
-<td>Mercredi</td>
-<td>14h00 - 16h00</td>
-<td>Bases de donnees</td>
-<td>Mme Oumarou</td>
-<td>Labo Info 1</td>
-</tr>
-<tr>
-<td>Jeudi</td>
-<td>08h00 - 10h00</td>
-<td>Programmation orientee objet (POO)</td>
-<td>M. Moubarak</td>
-<td>Labo Info 2</td>
-</tr>
-<tr>
-<td>Jeudi</td>
-<td>10h00 - 12h00</td>
-<td>Linux</td>
-<td>Cherifatou</td>
-<td>Labo Info 1</td>
-</tr>
-<tr>
-<td>Jeudi</td>
-<td>14h00 - 16h00</td>
-<td>Mathematiques</td>
-<td>M. Traore</td>
-<td>B202</td>
-</tr>
- </tbody>
-    </table>
-  </main>
+<div class="choix">
+  <select id="faculte" onchange="afficher()">
+    <option value="FAST">FAST</option>
+    <option value="FST">FST</option>
+    <option value="FSEG">FSEG</option>
+    <option value="FLSH">FLSH</option>
+    <option value="FSJP">FSJP</option>
+    <option value="FSS">FSS</option>
+    <option value="FESA">FESA</option>
+  </select>
+  <select id="niveau" onchange="afficher()">
+    <option value="0">Licence 1</option>
+    <option value="1">Licence 2</option>
+    <option value="2">Licence 3</option>
+    <option value="3">Master 1</option>
+    <option value="4">Master 2</option>
+  </select>
+</div>
+
+<table id="tableau"></table>
+
+<script>
+const horaires = ["08h00 - 10h00", "10h00 - 12h00", "14h00 - 16h00"];
+const jours = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
+
+const donnees = {
+  "FAST": {
+    salles: ["A101", "Labo Info 1", "A102", "A103", "Labo Info 2"],
+    enseignants: ["Dr Moussa", "Mme Aïcha", "Dr Ibrahim", "Dr Fatima", "M. Abdou"],
+    annees: [
+      ["Algorithmique", "Mathématiques", "Introduction à l'informatique", "Anglais", "Physique"],
+      ["Programmation web", "Base de données", "Réseaux", "Linux", "Programmation Python"],
+      ["POO avancée", "Sécurité informatique", "Intelligence artificielle", "Gestion de projet", "Projet de fin d'études"],
+      ["Intelligence artificielle avancée", "Big Data", "Cloud Computing", "Cybersécurité avancée", "Méthodologie de recherche"],
+      ["Deep Learning", "Data Science", "DevOps", "Gestion de projet informatique", "Mémoire de Master"]
+    ]
+  },
+  "FST": {
+    salles: ["B101", "B102", "Labo Sciences", "B103", "Labo Sciences 2"],
+    enseignants: ["Dr Salifou", "Mme Mariama", "Dr Oumarou", "Dr Hadiza", "M. Issa"],
+    annees: [
+      ["Mathématiques", "Physique", "Chimie", "Biologie", "Informatique"],
+      ["Analyse", "Algèbre", "Mécanique", "Électromagnétisme", "Probabilités"],
+      ["Physique quantique", "Chimie organique", "Biologie cellulaire", "Statistiques", "Modélisation"],
+      ["Physique avancée", "Chimie avancée", "Biotechnologie", "Mathématiques appliquées", "Méthodologie de recherche"],
+      ["Nanotechnologies", "Énergies renouvelables", "Bioinformatique", "Statistiques avancées", "Mémoire de Master"]
+    ]
+  },
+  "FSEG": {
+    salles: ["C101", "C102", "C103", "C104", "C105"],
+    enseignants: ["Dr Amadou", "Mme Zainab", "Dr Boubacar", "Dr Ramatou", "M. Sani"],
+    annees: [
+      ["Microéconomie", "Macroéconomie", "Comptabilité", "Droit des affaires", "Mathématiques"],
+      ["Économétrie", "Finance", "Marketing", "Gestion des ressources humaines", "Statistiques"],
+      ["Économie du développement", "Audit", "Stratégie d'entreprise", "Banque et assurance", "Entrepreneuriat"],
+      ["Finance avancée", "Économétrie avancée", "Management stratégique", "Commerce international", "Méthodologie de recherche"],
+      ["Ingénierie financière", "Audit avancé", "Marketing digital", "Gestion de projets", "Mémoire de Master"]
+    ]
+  },
+  "FLSH": {
+    salles: ["D201", "D202", "D203", "D204", "D205"],
+    enseignants: ["Dr Nana", "M. Garba", "Mme Safia", "Dr Hamidou", "Mme Laraba"],
+    annees: [
+      ["Littérature française", "Grammaire", "Histoire", "Géographie", "Anglais"],
+      ["Linguistique", "Philosophie", "Sociologie", "Littérature africaine", "Expression écrite"],
+      ["Littérature comparée", "Analyse du discours", "Histoire contemporaine", "Psychologie", "Méthodologie"],
+      ["Recherche littéraire", "Linguistique avancée", "Histoire avancée", "Sociologie avancée", "Méthodologie de recherche"],
+      ["Études culturelles", "Traduction", "Communication", "Patrimoine", "Mémoire de Master"]
+    ]
+  },
+  "FSJP": {
+    salles: ["D101", "Amphi 2", "D102", "D103", "D104"],
+    enseignants: ["Dr Abdoulaye", "Mme Fatouma", "Dr Mahamadou", "Dr Amina", "M. Idrissa"],
+    annees: [
+      ["Droit constitutionnel", "Droit civil", "Introduction au droit", "Histoire du droit", "Économie"],
+      ["Droit administratif", "Droit pénal", "Droit des obligations", "Finances publiques", "Science politique"],
+      ["Droit international", "Droit des affaires", "Procédure civile", "Libertés publiques", "Relations internationales"],
+      ["Droit public avancé", "Droit privé avancé", "Contentieux administratif", "Gouvernance", "Méthodologie de recherche"],
+      ["Droit international avancé", "Arbitrage", "Politiques publiques", "Diplomatie", "Mémoire de Master"]
+    ]
+  },
+  "FSS": {
+    salles: ["E101", "Labo Santé", "E102", "E103", "E104"],
+    enseignants: ["Dr Halima", "Dr Seydou", "Mme Balkissa", "Dr Adamou", "Mme Nafissa"],
+    annees: [
+      ["Anatomie", "Biologie", "Chimie", "Physique médicale", "Santé publique"],
+      ["Physiologie", "Biochimie", "Microbiologie", "Pharmacologie", "Sémiologie"],
+      ["Pathologie", "Médecine interne", "Chirurgie", "Pédiatrie", "Gynécologie"],
+      ["Santé publique avancée", "Épidémiologie", "Recherche clinique", "Gestion hospitalière", "Méthodologie de recherche"],
+      ["Spécialisation médicale", "Urgences", "Santé communautaire", "Qualité des soins", "Mémoire de Master"]
+    ]
+  },
+  "FESA": {
+    salles: ["F101", "F102", "Labo Agro", "F103", "F104"],
+    enseignants: ["Dr Tanimoune", "Mme Haoua", "Dr Djibo", "Dr Maïmouna", "M. Alhassane"],
+    annees: [
+      ["Biologie végétale", "Chimie du sol", "Agronomie", "Écologie", "Mathématiques"],
+      ["Production végétale", "Production animale", "Irrigation", "Phytopathologie", "Statistiques"],
+      ["Agroécologie", "Gestion des ressources", "Sécurité alimentaire", "Changement climatique", "Entrepreneuriat rural"],
+      ["Agriculture durable", "Gestion de l'eau", "Biotechnologie végétale", "Développement rural", "Méthodologie de recherche"],
+      ["Agroforesterie", "Résilience climatique", "Innovation agricole", "Politiques agricoles", "Mémoire de Master"]
+    ]
+  }
+};
+
+function afficher() {
+  const faculte = document.getElementById("faculte").value;
+  const niveau = document.getElementById("niveau").value;
+  const infos = donnees[faculte];
+  const matieres = infos.annees[niveau];
+  const salle = infos.salles[niveau];
+
+  let html = "<tr><th>Horaire</th>";
+  for (let j = 0; j < jours.length; j++) {
+    html += "<th>" + jours[j] + "</th>";
+  }
+  html += "</tr>";
+
+  for (let h = 0; h < horaires.length; h++) {
+    html += "<tr><td class='horaire'>" + horaires[h] + "</td>";
+    for (let j = 0; j < jours.length; j++) {
+      const numero = (j + h) % matieres.length;
+      html += "<td><b>" + matieres[numero] + "</b><br>"
+            + infos.enseignants[numero]
+            + "<br><span class='salle'>" + salle + "</span></td>";
+    }
+    html += "</tr>";
+  }
+
+  document.getElementById("tableau").innerHTML = html;
+}
+
+afficher();
+</script>
+
 </body>
 </html>
-
