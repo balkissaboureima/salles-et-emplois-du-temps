@@ -184,3 +184,20 @@ nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,
   font-weight: bold;
   cursor: pointer;
 }
+#stats {
+  background-color: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-weight: bold;
+  color: #1b5e20;
+  text-align: center;
+  margin: 16px 0 8px 0;
+}
+
+#compteur {
+  text-align: center;
+  color: #555;
+  font-style: italic;
+  margin: 4px 0 12px 0;
+}
