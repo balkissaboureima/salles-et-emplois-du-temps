@@ -137,5 +137,38 @@ if (bouton) { bouton.classList.add("actif"); }
 }
 filtrer("toutes", document.querySelector("button"));
 </script>
+<script>
+  const form = document.getElementById("form-salle");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const nom = document.getElementById("nom").value;
+    const faculte = document.getElementById("faculte").value;
+    const batiment = document.getElementById("batiment").value;
+    const capacite = document.getElementById("capacite").value;
+    const type = document.getElementById("type").value;
+    const statut = document.getElementById("statut").value;
+
+    if (nom === "") {
+      alert("Donne un nom à la salle");
+      return;
+    }
+
+    const classe = statut === "Disponible" ? "dispo" : "occupee";
+
+    const ligne = document.createElement("tr");
+    ligne.innerHTML =
+      "<td>" + nom + "</td>" +
+      "<td>" + faculte + "</td>" +
+      "<td>" + batiment + "</td>" +
+      "<td>" + capacite + " places</td>" +
+      "<td>" + type + "</td>" +
+      '<td><span class="' + classe + '">' + statut + "</span></td>";
+
+    document.querySelector("table").appendChild(ligne);
+    form.reset();
+  });
+</script>
 </body>
 </html>
