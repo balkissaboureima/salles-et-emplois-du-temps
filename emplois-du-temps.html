@@ -44,7 +44,7 @@ const jours = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
 
 const donnees = {
   "FAST": {
-    salles: ["A101", "Labo Info 1", "A102", "A103", "Labo Info 2"],
+salles: ["Labo Info 1", "A101", "Labo Info 2", "A102", "Labo Physique"],
     enseignants: ["Dr Moussa", "Mme Aïcha", "Dr Ibrahim", "Dr Fatima", "M. Abdou"],
     annees: [
       ["Algorithmique", "Mathématiques", "Introduction à l'informatique", "Anglais", "Physique"],
@@ -127,7 +127,6 @@ function afficher() {
   const niveau = document.getElementById("niveau").value;
   const infos = donnees[faculte];
   const matieres = infos.annees[niveau];
-  const salle = infos.salles[niveau];
 
   let html = "<tr><th>Horaire</th>";
   for (let j = 0; j < jours.length; j++) {
@@ -139,6 +138,7 @@ function afficher() {
     html += "<tr><td class='horaire'>" + horaires[h] + "</td>";
     for (let j = 0; j < jours.length; j++) {
       const numero = (j + h) % matieres.length;
+      const salle = infos.salles[numero % infos.salles.length];
       html += "<td><b>" + matieres[numero] + "</b><br>"
             + infos.enseignants[numero]
             + "<br><span class='salle'>" + salle + "</span></td>";
