@@ -164,10 +164,23 @@ filtrer("toutes", document.querySelector("button"));
       "<td>" + batiment + "</td>" +
       "<td>" + capacite + " places</td>" +
       "<td>" + type + "</td>" +
-      '<td><span class="' + classe + '">' + statut + "</span></td>";
+      '<td class="' + classe + '"><span class="' + classe + '">' + statut + "</span></td>";
 
     document.querySelector("table").appendChild(ligne);
     form.reset();
+  });
+</script>
+<script>
+  document.getElementById("recherche").addEventListener("input", function () {
+    var lignes = document.querySelectorAll("#tableauSalles tr");
+    var affichees = 0;
+    for (var i = 1; i < lignes.length; i++) {
+      if (lignes[i].style.display !== "none") affichees++;
+    }
+    document.getElementById("compteur").textContent =
+      affichees + " salles affichées sur " + (lignes.length - 1);
+    document.getElementById("aucun").style.display =
+      affichees === 0 ? "" : "none";
   });
 </script>
 </body>
