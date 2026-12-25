@@ -142,3 +142,22 @@ nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,
 .carte { background: #eaf5ee; border-top: 4px solid #14532d; transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .titre-section { border-left: 5px solid #14532d; padding-left: 12px; }
 .titre-section { border-left: 5px solid #14532d; padding-left: 12px; }
+.dispo {
+  display: inline-block;
+  background-color: #d4edda;
+  color: #1e7e34;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+.occupee {
+  display: inline-block;
+  background-color: #f8d7da;
+  color: #b02a37;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85em;
+}
