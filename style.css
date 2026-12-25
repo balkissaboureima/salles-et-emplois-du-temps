@@ -201,3 +201,49 @@ nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,
   font-style: italic;
   margin: 4px 0 12px 0;
 }@media (max-width: 700px) { nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } table { display: block; overflow-x: auto; } th, td { white-space: nowrap; } }
+/* Accordéon par faculté */
+.faculte-header td {
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+  padding: 14px 16px;
+  cursor: pointer;
+  border-bottom: none;
+}
+.faculte-header .badge {
+  background: rgba(255,255,255,0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  margin-left: 10px;
+  font-weight: 600;
+}
+.faculte-header .fleche {
+  float: right;
+  transition: transform 0.25s ease;
+}
+.faculte-header.fermee .fleche { transform: rotate(-90deg); }
+tr.groupe-ferme { display: none; }
+/* Accordéon par faculté */
+.faculte-header td {
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+  padding: 14px 16px;
+  cursor: pointer;
+  border-bottom: none;
+}
+.faculte-header .badge {
+  background: rgba(255,255,255,0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  margin-left: 10px;
+  font-weight: 600;
+}
+.faculte-header .fleche {
+  float: right;
+  transition: transform 0.25s ease;
+}
+.faculte-header.fermee .fleche { transform: rotate(-90deg); }
+tr.groupe-ferme { display: none; }

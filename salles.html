@@ -103,61 +103,106 @@
   <footer>
     <p>Projet réalisé en groupe - Salles et Emplois du Temps</p>
   </footer>
-
-  <script>
-    const champ = document.getElementById("recherche");
-    champ.addEventListener("input", function () {
-      const texte = champ.value.toLowerCase();
-      const lignes = document.querySelectorAll("#tableauSalles tr");
-      lignes.forEach(function (ligne, index) {
-        if (index === 0) return;
-        const contenu = ligne.textContent.toLowerCase();
-        ligne.style.display = contenu.includes(texte) ? "" : "none";
-      });
-    });
-  </script>
-  <script>
-function filtrer(statut,bouton) {
-  var lignes = document.querySelectorAll("#tableauSalles tr");
-  var affichees = 0;
-  var boutons = document.querySelectorAll("button");
-for (var j = 0; j < boutons.length; j++) { boutons[j].classList.remove("actif"); }
-if (bouton) { bouton.classList.add("actif"); }
-  for (var i = 1; i < lignes.length; i++) {
-    var cellules = lignes[i].getElementsByTagName("td");
-    var classe = cellules[cellules.length - 1].className;
-    if (statut === "toutes" || classe === statut) {
-      lignes[i].style.display = "";
-      affichees++;
-    } else {
-      lignes[i].style.display = "none";
-    }
-  }
-  document.getElementById("compteur").textContent = affichees + " salles affichées sur " + (lignes.length - 1);
-  document.getElementById("aucun").style.display = affichees === 0 ? "" : "none";
-}
-filtrer("toutes", document.querySelector("button"));
-</script>
 <script>
+  const couleurs = {
+    FAST: "#1d7a4f", FESA: "#2e9e6b", FLSH: "#7c5cbf",
+    FSEG: "#e67e22", FSJP: "#c0392b", FSS: "#2980b9", FST: "#8e6e00"
+  };
+  const ordre = ["FAST", "FESA", "FLSH", "FSEG", "FSJP", "FSS", "FST"];
+  const table = document.getElementById("tableauSalles");
   const form = document.getElementById("form-salle");
   let sallesAjoutees = JSON.parse(localStorage.getItem("sallesAjoutees") || "[]");
+  let filtreActuel = "toutes";
+  let groupesFermes = new Set(ordre.filter(f => f !== "FAST"));
+
+  function lignesSalles() {
+    return [...table.querySelectorAll("tr")].filter(l =>
+      l.querySelector("td") && !l.classList.contains("faculte-header"));
+  }
+
+  function construireAccordeon() {
+    table.querySelectorAll(".faculte-header").forEach(h => h.remove());
+    const lignes = lignesSalles().sort((a, b) =>
+      ordre.indexOf(a.cells[1].textContent.trim()) -
+      ordre.indexOf(b.cells[1].textContent.trim()));
+    lignes.forEach(l => table.appendChild(l));
+
+    let faculteActuelle = null;
+    lignes.forEach(ligne => {
+      const faculte = ligne.cells[1].textContent.trim();
+      if (faculte !== faculteActuelle) {
+        faculteActuelle = faculte;
+        const duGroupe = lignes.filter(l => l.cells[1].textContent.trim() === faculte);
+        const dispo = duGroupe.filter(l =>
+          l.cells[5].classList.contains("disponible")).length;
+        const entete = document.createElement("tr");
+        entete.className = "faculte-header" + (groupesFermes.has(faculte) ? " fermee" : "");
+        entete.dataset.faculte = faculte;
+        entete.innerHTML = '<td colspan="6" style="background:' + (couleurs[faculte] || "#14532d") + '">' +
+          faculte +
+          '<span class="badge">' + duGroupe.length + ' salles</span>' +
+          '<span class="badge">' + dispo + ' disponibles</span>' +
+          '<span class="fleche">▾</span></td>';
+        table.insertBefore(entete, ligne);
+      }
+      ligne.classList.toggle("groupe-ferme", groupesFermes.has(faculte));
+    });
+  }
+
+  function appliquer() {
+    const texte = document.getElementById("recherche").value.toLowerCase();
+    const rechercheActive = texte !== "" || filtreActuel !== "toutes";
+    let affichees = 0, dispo = 0, occupees = 0;
+    lignesSalles().forEach(ligne => {
+      const statut = ligne.cells[5].classList.contains("disponible") ? "disponible" : "occupee";
+      if (statut === "disponible") dispo++; else occupees++;
+      const okTexte = ligne.textContent.toLowerCase().includes(texte);
+      const okFiltre = filtreActuel === "toutes" || statut === filtreActuel;
+      const groupeOuvert = !ligne.classList.contains("groupe-ferme");
+      const visible = okTexte && okFiltre && (groupeOuvert || rechercheActive);
+      ligne.style.display = visible ? "" : "none";
+      if (visible) affichees++;
+    });
+    document.getElementById("stats").textContent =
+      "Disponibles : " + dispo + " | Occupées : " + occupees;
+    document.getElementById("compteur").textContent =
+      affichees + " salles affichées sur " + lignesSalles().length;
+    document.getElementById("aucun").style.display = affichees === 0 ? "" : "none";
+  }
+
+  function filtrer(statut, bouton) {
+    filtreActuel = statut;
+    document.querySelectorAll("button").forEach(b => b.classList.remove("actif"));
+    if (bouton) bouton.classList.add("actif");
+    appliquer();
+  }
+
+  table.addEventListener("click", function (event) {
+    const entete = event.target.closest(".faculte-header");
+    if (!entete) return;
+    const faculte = entete.dataset.faculte;
+    groupesFermes.has(faculte) ? groupesFermes.delete(faculte) : groupesFermes.add(faculte);
+    construireAccordeon();
+    appliquer();
+  });
 
   function afficherAjoutees() {
-    document.querySelectorAll(".ajoutee").forEach(function (l) { l.remove(); });
+    document.querySelectorAll(".ajoutee").forEach(l => l.remove());
     sallesAjoutees.forEach(function (salle, index) {
-      const classe = salle.statut === "Disponible" ? "dispo" : "occupee";
+      const classe = salle.statut === "Disponible" ? "disponible" : "occupee";
+      const pastille = salle.statut === "Disponible" ? "dispo" : "occupee";
       const ligne = document.createElement("tr");
       ligne.className = "ajoutee";
       ligne.innerHTML =
-        "<td>" + salle.nom + "</td>" +
-        "<td>" + salle.faculte + "</td>" +
-        "<td>" + salle.batiment + "</td>" +
-        "<td>" + salle.capacite + " places</td>" +
-        "<td>" + salle.type + "</td>" +
-        '<td class="' + classe + '"><span class="' + classe + '">' + salle.statut + "</span> " +
-        '<button onclick="supprimerSalle(' + index + ')">Supprimer</button></td>';
-      document.querySelector("table").appendChild(ligne);
+        "<td>" + salle.nom + "</td><td>" + salle.faculte + "</td><td>" +
+        salle.batiment + "</td><td>" + salle.capacite + " places</td><td>" +
+        salle.type + '</td><td class="' + classe + '"><span class="' + pastille +
+        '">' + salle.statut + '</span> <button onclick="supprimerSalle(' +
+        index + ')">Supprimer</button></td>';
+      table.appendChild(ligne);
     });
+    construireAccordeon();
+    appliquer();
   }
 
   function supprimerSalle(index) {
@@ -165,8 +210,6 @@ filtrer("toutes", document.querySelector("button"));
     localStorage.setItem("sallesAjoutees", JSON.stringify(sallesAjoutees));
     afficherAjoutees();
   }
-
-  afficherAjoutees();
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -178,48 +221,16 @@ filtrer("toutes", document.querySelector("button"));
       type: document.getElementById("type").value,
       statut: document.getElementById("statut").value
     };
-    if (salle.nom === "") {
-      alert("Donne un nom à la salle");
-      return;
-    }
+    if (salle.nom === "") { alert("Donne un nom à la salle"); return; }
     sallesAjoutees.push(salle);
     localStorage.setItem("sallesAjoutees", JSON.stringify(sallesAjoutees));
+    groupesFermes.delete(salle.faculte);
     afficherAjoutees();
     form.reset();
   });
-</script>
-<script>
-  document.getElementById("recherche").addEventListener("input", function () {
-    var lignes = document.querySelectorAll("#tableauSalles tr");
-    var affichees = 0;
-    for (var i = 1; i < lignes.length; i++) {
-      if (lignes[i].style.display !== "none") affichees++;
-    }
-    document.getElementById("compteur").textContent =
-      affichees + " salles affichées sur " + (lignes.length - 1);
-    document.getElementById("aucun").style.display =
-      affichees === 0 ? "" : "none";
-  });
-</script>
-<script>
-  function majStats() {
-    var dispo = document.querySelectorAll("#tableauSalles td.disponible, #tableauSalles td.dispo").length;
-    var occupees = document.querySelectorAll("#tableauSalles td.occupee").length;
-    document.getElementById("stats").textContent =
-      "Disponibles : " + dispo + " | Occupées : " + occupees;
-    var lignes = document.querySelectorAll("#tableauSalles tr");
-    var affichees = 0;
-    for (var i = 1; i < lignes.length; i++) {
-      if (lignes[i].style.display !== "none") affichees++;
-    }
-    document.getElementById("compteur").textContent =
-      affichees + " salles affichées sur " + (lignes.length - 1);
-  }
-  majStats();
-  new MutationObserver(majStats).observe(
-    document.getElementById("tableauSalles"),
-    { childList: true }
-  );
+
+  document.getElementById("recherche").addEventListener("input", appliquer);
+  afficherAjoutees();
 </script>
 </body>
 </html>
