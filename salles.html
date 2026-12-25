@@ -32,6 +32,7 @@
   <button type="button" onclick="filtrer('disponible', this)">Disponibles</button>
   <button type="button" onclick="filtrer('occupee',this)">Occupées</button>
   </p>
+  <p id="stats"></p>
   <p id="compteur"></p>
   <p id="aucun" style="display: none;">Aucune salle ne correspond à votre recherche.</p>
       <table id="tableauSalles">
@@ -139,34 +140,51 @@ filtrer("toutes", document.querySelector("button"));
 </script>
 <script>
   const form = document.getElementById("form-salle");
+  let sallesAjoutees = JSON.parse(localStorage.getItem("sallesAjoutees") || "[]");
+
+  function afficherAjoutees() {
+    document.querySelectorAll(".ajoutee").forEach(function (l) { l.remove(); });
+    sallesAjoutees.forEach(function (salle, index) {
+      const classe = salle.statut === "Disponible" ? "dispo" : "occupee";
+      const ligne = document.createElement("tr");
+      ligne.className = "ajoutee";
+      ligne.innerHTML =
+        "<td>" + salle.nom + "</td>" +
+        "<td>" + salle.faculte + "</td>" +
+        "<td>" + salle.batiment + "</td>" +
+        "<td>" + salle.capacite + " places</td>" +
+        "<td>" + salle.type + "</td>" +
+        '<td class="' + classe + '"><span class="' + classe + '">' + salle.statut + "</span> " +
+        '<button onclick="supprimerSalle(' + index + ')">Supprimer</button></td>';
+      document.querySelector("table").appendChild(ligne);
+    });
+  }
+
+  function supprimerSalle(index) {
+    sallesAjoutees.splice(index, 1);
+    localStorage.setItem("sallesAjoutees", JSON.stringify(sallesAjoutees));
+    afficherAjoutees();
+  }
+
+  afficherAjoutees();
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const nom = document.getElementById("nom").value;
-    const faculte = document.getElementById("faculte").value;
-    const batiment = document.getElementById("batiment").value;
-    const capacite = document.getElementById("capacite").value;
-    const type = document.getElementById("type").value;
-    const statut = document.getElementById("statut").value;
-
-    if (nom === "") {
+    const salle = {
+      nom: document.getElementById("nom").value,
+      faculte: document.getElementById("faculte").value,
+      batiment: document.getElementById("batiment").value,
+      capacite: document.getElementById("capacite").value,
+      type: document.getElementById("type").value,
+      statut: document.getElementById("statut").value
+    };
+    if (salle.nom === "") {
       alert("Donne un nom à la salle");
       return;
     }
-
-    const classe = statut === "Disponible" ? "dispo" : "occupee";
-
-    const ligne = document.createElement("tr");
-    ligne.innerHTML =
-      "<td>" + nom + "</td>" +
-      "<td>" + faculte + "</td>" +
-      "<td>" + batiment + "</td>" +
-      "<td>" + capacite + " places</td>" +
-      "<td>" + type + "</td>" +
-      '<td class="' + classe + '"><span class="' + classe + '">' + statut + "</span></td>";
-
-    document.querySelector("table").appendChild(ligne);
+    sallesAjoutees.push(salle);
+    localStorage.setItem("sallesAjoutees", JSON.stringify(sallesAjoutees));
+    afficherAjoutees();
     form.reset();
   });
 </script>
@@ -182,6 +200,26 @@ filtrer("toutes", document.querySelector("button"));
     document.getElementById("aucun").style.display =
       affichees === 0 ? "" : "none";
   });
+</script>
+<script>
+  function majStats() {
+    var dispo = document.querySelectorAll("#tableauSalles td.disponible, #tableauSalles td.dispo").length;
+    var occupees = document.querySelectorAll("#tableauSalles td.occupee").length;
+    document.getElementById("stats").textContent =
+      "Disponibles : " + dispo + " | Occupées : " + occupees;
+    var lignes = document.querySelectorAll("#tableauSalles tr");
+    var affichees = 0;
+    for (var i = 1; i < lignes.length; i++) {
+      if (lignes[i].style.display !== "none") affichees++;
+    }
+    document.getElementById("compteur").textContent =
+      affichees + " salles affichées sur " + (lignes.length - 1);
+  }
+  majStats();
+  new MutationObserver(majStats).observe(
+    document.getElementById("tableauSalles"),
+    { childList: true }
+  );
 </script>
 </body>
 </html>
