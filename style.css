@@ -161,3 +161,26 @@ nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,
   font-weight: bold;
   font-size: 0.85em;
 }
+#form-salle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#form-salle select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background-color: white;
+}
+
+#form-salle button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: #1e7e34;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}

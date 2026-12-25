@@ -71,7 +71,31 @@
   <tr><td>E110</td><td>FESA</td><td>Bloc E</td><td>50 places</td><td>TD</td><td class="occupee"><span class="occupee">Occupée</span></td></tr>
   <tr><td>Salle Agro 1</td><td>FESA</td><td>Bloc E</td><td>40 places</td><td>TP</td><td class="disponible"><span class="dispo">Disponible</span></td></tr>
 </table>
-
+<h2>Ajouter une salle</h2>
+<form id="form-salle">
+  <input type="text" id="nom" placeholder="Nom de la salle (ex : A101)">
+  <select id="faculte">
+    <option>FAST</option>
+    <option>FLSH</option>
+    <option>FESA</option>
+    <option>FST</option>
+    <option>FSS</option>
+    <option>FSJP</option>
+    <option>FSEG</option>
+  </select>
+  <input type="text" id="batiment" placeholder="Bâtiment (ex : Bloc A)">
+  <input type="number" id="capacite" placeholder="Capacité">
+  <select id="type">
+    <option>TD</option>
+    <option>TP info</option>
+    <option>Amphi</option>
+  </select>
+  <select id="statut">
+    <option>Disponible</option>
+    <option>Occupée</option>
+  </select>
+  <button type="submit">Ajouter</button>
+</form>
     <p>Pour réserver une salle disponible, consultez l'emploi du temps afin de vérifier les horaires libres.</p>
   </main>
 
