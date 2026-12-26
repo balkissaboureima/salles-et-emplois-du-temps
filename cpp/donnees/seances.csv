@@ -1,0 +1,17 @@
+type;ue;enseignant;groupe;salle;jour;debut;fin;effectif
+Cours;Algorithmique;Dr Moussa;Licence 1;A101;Lundi;480;600;50
+TD;Mathematiques;Dr Ibrahim;Licence 1;A102;Lundi;600;720;40
+TP;Programmation;Mme Aicha;Licence 1;Labo Info 1;Lundi;840;960;25
+Cours;Physique;Dr Sara;Licence 1;A101;Mardi;480;600;50
+TD;Algorithmique;Dr Moussa;Licence 1;A102;Mardi;600;720;40
+Cours;Anglais;Mme Fatima;Licence 1;C301;Mardi;840;960;50
+Cours;Programmation;Mme Aicha;Licence 1;A101;Mercredi;480;600;50
+TP;Reseaux;Dr Omar;Licence 1;Salle TP Reseaux;Mercredi;600;720;20
+TD;Physique;Dr Sara;Licence 1;B201;Mercredi;840;960;40
+Cours;Mathematiques;Dr Ibrahim;Licence 1;Amphi 1;Jeudi;480;600;50
+TD;Anglais;Mme Fatima;Licence 1;C302;Jeudi;600;720;30
+TP;Programmation;Mme Aicha;Licence 1;Labo Info 2;Jeudi;840;960;25
+Cours;Reseaux;Dr Omar;Licence 1;A101;Vendredi;480;600;50
+TD;Programmation;Mme Aicha;Licence 1;A102;Vendredi;600;720;40
+Cours;Economie;Dr Ali;Licence 2;D401;Lundi;480;600;60
+TD;Droit;Mme Mariama;Licence 2;D402;Mardi;480;600;35
