@@ -101,3 +101,123 @@ les salles et leurs equipements, le refus des conflits,
 le controle de la capacite et de l'equipement, et la
 consultation des emplois du temps. La verification
 automatique prouve que les regles fonctionnent.
+
+## Annexe A : correspondance avec le cahier des charges
+
+Le sujet demande un module C++ ajoute au socle UIN-Campus.
+Notre projet contient deux programmes qui se completent.
+Le programme uin-campus est la version integree au socle,
+dans la bibliotheque uin_module, avec les classes du socle
+comme Etudiant, UE et Note. Le programme uin-salles est le
+module autonome, avec le menu complet et la verification
+de 18 cas. Les deux compilent avec CMake en C++20.
+
+Pour EDT-01, chaque salle possede un code, un batiment,
+une capacite et des equipements, videoprojecteur et postes
+informatiques. Le menu permet de lister les salles et
+d'ajouter une nouvelle salle. Pour EDT-02, planifier une
+seance demande le type, Cours, TD ou TP, l'UE, l'enseignant,
+le groupe, la salle, le jour, l'heure de debut, l'heure de
+fin et l'effectif. Pour EDT-03, le programme refuse les
+conflits de salle, d'enseignant et de groupe. Pour EDT-04,
+il refuse aussi un effectif superieur a la capacite et un
+TP sans postes informatiques. Pour EDT-05, l'emploi du
+temps peut etre affiche par groupe, par enseignant et par
+salle. Les donnees sont lues et sauvegardees en CSV.
+
+## Annexe B : demonstration et verification
+
+La demonstration commence par le programme uin-campus,
+lie au socle. Au demarrage, un conflit volontaire est
+essaye dans la salle A101 le lundi de 8h00 a 10h00.
+Le programme refuse, car la salle est deja occupee.
+Le menu permet ensuite d'afficher les salles, l'emploi
+du temps du groupe L2 Info G1, celui de l'enseignant
+M. Diallo et l'occupation de la salle A101. Chaque
+affichage montre le jour, l'horaire, la salle, l'UE,
+le groupe, l'effectif et l'enseignant.
+
+La demonstration continue avec le programme uin-salles.
+On ajoute une salle TEST1 de 40 places avec un
+videoprojecteur. On planifie un cours TEST101 le samedi
+de 8h00 a 10h00 pour 30 etudiants : la seance est
+acceptee. On essaye ensuite un cours TEST102 le samedi
+de 9h00 a 11h00 dans la meme salle : la seance est
+refusee, car les deux creneaux se chevauchent. C'est
+le cas d'erreur demande dans le cahier des charges.
+
+La verification automatique contient deux programmes.
+Le premier, test_edt, contient 5 cas : chevauchement,
+seance acceptee, conflit de salle, conflit d'enseignant,
+capacite et equipement. Le deuxieme contient 18 cas et
+donne le bilan 18 reussis, 0 echoues. Il verifie aussi
+le conflit de groupe, les seances qui se touchent sans
+se chevaucher, la lecture des fichiers CSV et l'export.
+
+## Annexe C : classes, invariants et limites
+
+La classe Creneau contient un jour, une heure de debut
+et une heure de fin. Son invariant est que le debut est
+avant la fin. Sa fonction chevauche compare deux
+creneaux du meme jour. Deux seances qui se touchent,
+par exemple 8h00-10h00 puis 10h00-12h00, ne se
+chevauchent pas. La classe Salle contient un code, un
+batiment, une capacite toujours positive, un
+videoprojecteur et un nombre de postes informatiques.
+Sa fonction convient verifie que l'effectif rentre dans
+la salle et que l'equipement demande est present.
+
+La classe Seance est la classe mere. Elle contient
+l'UE, l'enseignant, le groupe, la salle, le creneau et
+l'effectif. Ses filles Cours, TD et TP heritent de
+Seance et donnent chacune leur type. C'est l'heritage
+demande dans le niveau de base. La classe Planning
+contient les salles et les seances. Les seances sont
+gardees avec unique_ptr, ce qui permet de melanger des
+Cours, des TD et des TP dans la meme liste. Quand une
+regle est cassee, Planning lance une ConflitException,
+qui herite de std::runtime_error. Le menu rattrape
+l'exception et affiche le message de refus sans planter.
+
+Les limites du projet sont les suivantes. Le menu ne
+permet pas encore de modifier ou de supprimer une
+seance deja planifiee. Il n'y a pas d'interface
+graphique, seulement un menu texte, comme demande au
+niveau de base. L'export CSV de uin-campus utilise un
+chemin relatif, donc le programme doit etre lance
+depuis la racine du projet. Ces limites sont des
+ameliorations possibles, mais elles ne changent pas
+les regles principales du cahier des charges.
+
+## Annexe D : maquette web et organisation du depot
+
+Le depot contient aussi une maquette web en HTML et
+CSS, avec trois pages : la page d'accueil, la page des
+salles et la page des emplois du temps. Cette maquette
+sert a visualiser le projet, avec les salles, les
+facultes et les emplois du temps par niveau. Elle ne
+remplace pas le programme C++ demande dans le cahier
+des charges. Le programme C++ est le moteur qui
+applique les regles, et le site est la vitrine qui
+montre le resultat a l'utilisateur.
+
+L'organisation du depot est la suivante. A la racine,
+on trouve les pages du site et le fichier style.css.
+Dans le dossier cpp, on trouve le code source, les
+fichiers d'en-tete, les programmes principaux, les
+tests, les donnees CSV et la documentation. Le dossier
+docs contient la conception, avec le diagramme de
+classes, et le present rapport. Les donnees du module
+autonome sont dans donnees, et celles de la version
+integree au socle sont dans data.
+
+Pour compiler, on utilise CMake en C++20. On cree le
+dossier de construction, puis on lance la compilation.
+On obtient les programmes uin-campus et uin-salles,
+ainsi que les programmes de verification. En conclusion,
+le projet respecte le niveau de base demande : des
+classes, de l'heritage, une exception, des fichiers
+CSV, un menu texte, le refus des conflits et une
+verification automatique. Le module est branche au
+socle UIN-Campus, et la maquette web montre le projet
+de maniere visuelle.
