@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(uin-campus CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(uin-campus app/main.cpp src/calculs.cpp src/saisie.cpp src/note.cpp src/ue.cpp src/etudiant.cpp src/carte_campus.cpp src/regles.cpp src/creneau.cpp src/salle.cpp src/seance.cpp src/emploi_du_temps.cpp src/csv_edt.cpp)
+target_include_directories(uin-campus PRIVATE include)
