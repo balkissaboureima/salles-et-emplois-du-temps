@@ -65,8 +65,12 @@ int main() {
         } else if (choix == 4) {
             afficher("Salle A101:", edt.seances_de_salle("A101"));
         } else if (choix == 5) {
-            sauvegarder_csv(edt, "cpp/data/salles.csv", "cpp/data/seances.csv");
-            std::cout << "Export CSV fait dans cpp/data/\n";
+            try {
+                sauvegarder_csv(edt, "donnees/export-salles.csv", "donnees/export-seances.csv");
+                std::cout << "Export CSV fait dans donnees/export-salles.csv et donnees/export-seances.csv\n";
+            } catch (const std::exception& e) {
+                std::cout << "Erreur d'export : " << e.what() << "\n";
+            }
         }
     }
     return 0;
