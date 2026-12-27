@@ -221,3 +221,13 @@ CSV, un menu texte, le refus des conflits et une
 verification automatique. Le module est branche au
 socle UIN-Campus, et la maquette web montre le projet
 de maniere visuelle.
+
+
+## Déclaration d'assistance
+
+Conformément à la section 12 du cahier des charges, nous déclarons
+l'usage d'un outil d'assistance conversationnel, Meta AI, pour : l'aide
+à la fusion Git des deux modules C++, l'audit de conformité au cahier
+des charges, la relecture de la documentation et la préparation des
+questions de soutenance. Le code a été relu, compilé et testé par les
+membres du groupe, qui en assument le contenu et peuvent l'expliquer.
