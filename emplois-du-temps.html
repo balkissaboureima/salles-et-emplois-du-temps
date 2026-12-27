@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <title>Emploi du temps - Université</title>
-<style>
-  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
-  h1 { text-align: center; color: #1a5276; }
-  .choix { text-align: center; margin-bottom: 20px; }
-  select { padding: 8px; font-size: 16px; margin: 0 5px; }
-  table { width: 100%; border-collapse: collapse; background: white; }
-  th, td { border: 1px solid #bbb; padding: 10px; text-align: center; }
-  th { background: #1a5276; color: white; }
-  td.horaire { font-weight: bold; background: #d6eaf8; }
-  .salle { color: #555; font-size: 13px; }
-</style>
+<link rel="stylesheet" href="style.css">
+
 </head>
 <body>
+<header>
+    <h1>Salles et Emplois du Temps</h1>
+    <p>Gestion des salles du campus universitaire</p>
+  </header>
 
-<h1>Emploi du temps de l'Université</h1>
-
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="salles.html" >Salles</a>
+    <a href="emplois-du-temps.html" class="actif">Emplois du temps</a>
+  </nav>
 <div class="choix">
   <select id="faculte" onchange="afficher()">
     <option value="FAST">FAST</option>
