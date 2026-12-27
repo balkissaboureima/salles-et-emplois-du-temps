@@ -1,0 +1,15 @@
+jour;debut;fin;type;ue;enseignant;salle;effectif
+Lundi;08h00;10h00;Cours;Algorithmique;Dr Moussa;A101;50
+Lundi;10h00;12h00;TD;Mathematiques;Dr Ibrahim;A102;40
+Lundi;14h00;16h00;TP;Programmation;Mme Aicha;Labo Info 1;25
+Mardi;08h00;10h00;Cours;Physique;Dr Sara;A101;50
+Mardi;10h00;12h00;TD;Algorithmique;Dr Moussa;A102;40
+Mardi;14h00;16h00;Cours;Anglais;Mme Fatima;C301;50
+Mercredi;08h00;10h00;Cours;Programmation;Mme Aicha;A101;50
+Mercredi;10h00;12h00;TP;Reseaux;Dr Omar;Salle TP Reseaux;20
+Mercredi;14h00;16h00;TD;Physique;Dr Sara;B201;40
+Jeudi;08h00;10h00;Cours;Mathematiques;Dr Ibrahim;Amphi 1;50
+Jeudi;10h00;12h00;TD;Anglais;Mme Fatima;C302;30
+Jeudi;14h00;16h00;TP;Programmation;Mme Aicha;Labo Info 2;25
+Vendredi;08h00;10h00;Cours;Reseaux;Dr Omar;A101;50
+Vendredi;10h00;12h00;TD;Programmation;Mme Aicha;A102;40

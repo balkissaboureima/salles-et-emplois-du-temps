@@ -1,0 +1,13 @@
+code;batiment;capacite;videoprojecteur;postes
+A101;FAST;60;1;0
+A102;FAST;45;1;0
+Labo Info 1;FAST;30;1;25
+Labo Info 2;FAST;30;0;25
+B201;FESA;50;1;0
+B202;FESA;40;0;0
+C301;FLSH;80;1;0
+C302;FLSH;35;0;0
+D401;FSEG;70;1;0
+D402;FSEG;40;0;0
+Amphi 1;FAST;150;1;0
+Salle TP Reseaux;FAST;24;1;20

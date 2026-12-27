@@ -5,7 +5,7 @@ nav a { color: #14532d; text-decoration: none; font-weight: bold; }
 main { max-width: 900px; margin: auto; padding: 25px 15px; }
 .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .carte { background: white; color: #222; text-decoration: none; padding: 22px; border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; background: white; }
+table { width: 100%; border-collapse: collapse; background: white; overflow: hidden; }
 th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
 th { background: #14532d; color: white; }
 .disponible { color: green; font-weight: bold; }
@@ -65,7 +65,6 @@ button {
 button:hover { background: #cde8d8; }
 button.actif { background: #1d7a4f; color: white; }
 #compteur { color: #5b7267; font-style: italic; }
-table { width: 100%; border-collapse: collapse; overflow: hidden; }
 th {
   background: #1d7a4f;
   color: white;
@@ -140,7 +139,6 @@ header h1::before {
 .carte:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(0,0,0,0.18); }
 nav a.actif { background: #14532d; color: white; box-shadow: 0 4px 10px rgba(20,83,45,0.35); }
 .carte { background: #eaf5ee; border-top: 4px solid #14532d; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.titre-section { border-left: 5px solid #14532d; padding-left: 12px; }
 .titre-section { border-left: 5px solid #14532d; padding-left: 12px; }
 .dispo {
   display: inline-block;
