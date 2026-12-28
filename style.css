@@ -245,3 +245,28 @@ tr.groupe-ferme { display: none; }
 }
 .faculte-header.fermee .fleche { transform: rotate(-90deg); }
 tr.groupe-ferme { display: none; }
+
+/* Facultes : fond blanc, couleur seulement dans la petite icone */
+.faculte-header td {
+  background: #ffffff;
+  color: #14532d;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+.faculte-header .badge {
+  background: #eef2f0;
+  color: #374151;
+}
+.faculte-icone {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.faculte-header .fleche {
+  color: #14532d;
+}

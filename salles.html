@@ -138,7 +138,7 @@
         const entete = document.createElement("tr");
         entete.className = "faculte-header" + (groupesFermes.has(faculte) ? " fermee" : "");
         entete.dataset.faculte = faculte;
-        entete.innerHTML = '<td colspan="6" style="background:' + (couleurs[faculte] || "#14532d") + '">' +
+        entete.innerHTML = '<td colspan="6"><span class="faculte-icone" style="background:' + (couleurs[faculte] || "#14532d") + '">' + ({FAST:"&#127807;",FESA:"&#127793;",FLSH:"&#128218;",FSEG:"&#128202;",FSJP:"&#9878;",FSS:"&#10010;",FST:"&#129514;"}[faculte] || "&#127891;") + '</span>' +
           faculte +
           '<span class="badge">' + duGroupe.length + ' salles</span>' +
           '<span class="badge">' + dispo + ' disponibles</span>' +
